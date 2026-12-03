@@ -66,14 +66,23 @@ export default class SEO extends Component {
     ];
 
     this.link = [];
+    let pathname = window.location.pathname;
+    let langPrefix = `/${this.lang}/`;
+    let pagePath = pathname.startsWith(langPrefix) ? pathname.substring(langPrefix.length - 1) : "/";
     for (let langCode in Translations) {
-      let href = `${Config.baseUrl}${window.location.pathname.replace(this.lang, langCode)}`;
+      let href = `${Config.baseUrl}/${langCode}${pagePath}`;
       this.link.push({
         rel: "alternate",
         hreflang: langCode,
         href: href
       });
     }
+    // 根目錄會依瀏覽器語系切換，當成 x-default；其他頁沒有不分語系的網址，指向英文版。
+    this.link.push({
+      rel: "alternate",
+      hreflang: "x-default",
+      href: pagePath === "/" ? `${Config.baseUrl}/` : `${Config.baseUrl}/en${pagePath}`
+    });
   }
 
   render() {

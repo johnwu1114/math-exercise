@@ -2,6 +2,7 @@ html, body {
   height: 100%;
   margin: 0;
   user-select: none;
+  touch-action: manipulation;
 }
 
 body {
@@ -28,8 +29,15 @@ footer {
 }
 
 footer a {
+  display: inline-block;
+  min-width: 24px;
+  line-height: 24px;
   color: white;
   text-decoration: none;
+}
+
+footer .icon {
+  vertical-align: middle;
 }
 
 h3 {
@@ -66,7 +74,7 @@ nav {
   padding: calc(5px + 1vmin) calc(20px + 1vmin);
   border-radius: 10%;
   transition-duration: 0.4s;
-  background-color: #888;
+  background-color: #757575;
 }
 
 .btn:hover {
@@ -80,7 +88,7 @@ nav {
 }
 
 .btn.green {
-  background-color: #4CAF4F;
+  background-color: #39843C;
 }
 
 .btn.green:hover {
@@ -89,7 +97,7 @@ nav {
 }
 
 .btn.blue {
-  background-color: #048CBA;
+  background-color: #047EA8;
 }
 
 .btn.blue:hover {

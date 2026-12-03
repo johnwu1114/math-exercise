@@ -18,9 +18,12 @@
   },
   "scripts": {
     "start": "react-scripts start",
-    "build": "react-scripts build; react-snap",
+    "build": "react-scripts build && react-snap && node scripts/inline-css.js",
     "test": "react-scripts test",
     "eject": "react-scripts eject"
+  },
+  "reactSnap": {
+    "concurrency": 1
   },
   "eslintConfig": {
     "extends": [

@@ -40,4 +40,16 @@ i18n
     }
   });
 
+export const resolveLanguage = function () {
+  let langCode = window.location.pathname.split("/")[1];
+  if (!Translations[langCode]) {
+    // react-snap 預渲染時固定用 en，快照內容才不會隨建置機器的瀏覽器語系改變。
+    langCode = navigator.userAgent === "ReactSnap" ? "en" : i18n.language;
+  }
+  if (langCode !== i18n.language) {
+    i18n.changeLanguage(langCode);
+  }
+  return langCode;
+}
+
 export default i18n;
