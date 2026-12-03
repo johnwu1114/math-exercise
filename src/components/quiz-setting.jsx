@@ -100,6 +100,7 @@ export default class QuizSetting extends Component {
       case "range-slider":
         return <div className="sections">
           <input className="slider" type="range" min={option.min} max={option.max} step={option.step}
+            aria-label={option.title}
             value={option.value} onChange={e => this.onSlide(e, option)} />
             {option.value} {option.unit}
         </div>;
@@ -112,10 +113,10 @@ export default class QuizSetting extends Component {
   render() {
     return (
       <div>
-        <h2>{this.state.title}</h2>
+        <h1 className="setting-title">{this.state.title}</h1>
         {this.state.options.map((option, i) =>
           <section key={i}>
-            <h3>{option.title}</h3>
+            <h2 className="option-title">{option.title}</h2>
             {this.renderSwitch(option)}
           </section>
         )}

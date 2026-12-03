@@ -211,16 +211,27 @@ p {
     display: none;
 }
 
+/* 設定頁標題層級改成 h1／h2（每頁要有 h1、層級不能跳），字級與間距維持原本 h2／h3 的樣子 */
+.setting-title {
+    font-size: 1.5em;
+    margin: 0.83em 0;
+}
+
+.option-title {
+    font-size: 1.17em;
+    margin: 0;
+}
+
 .sections input[type=checkbox]+span {
     display: inline-block;
-    background-color: #888;
+    background-color: #616161;
     padding: 10px calc(10px + 5vmin);
     border-radius: 10%;
     transition-duration: 0.4s;
 }
 
 .sections input[type=checkbox]:checked+span {
-    background-color: #48abcc;
+    background-color: #2B7E9A;
 }
 
 .sections input[type=checkbox]:checked+span:after {
