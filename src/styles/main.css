@@ -72,13 +72,16 @@ nav {
   font-size: calc(10px + 2vmin);
   margin: 10px;
   padding: calc(5px + 1vmin) calc(20px + 1vmin);
-  border-radius: 10%;
-  transition-duration: 0.4s;
+  /* 邊框常駐（透明），hover 只換顏色：hover 才加邊框會讓按鈕長大 4px，游標停在邊緣時進出交替而抖動 */
+  border: 2px solid transparent;
+  /* 用固定值：百分比會依寬、高各取一次，寬按鈕的角變成橢圓 */
+  border-radius: 12px;
+  transition: background-color 0.4s, border-color 0.4s;
   background-color: #757575;
 }
 
 .btn:hover {
-  border: 2px solid #888;
+  border-color: #888;
   background-color: #ccc;
 }
 
@@ -92,7 +95,7 @@ nav {
 }
 
 .btn.green:hover {
-  border: 2px solid #4CAF4F;
+  border-color: #4CAF4F;
   background-color: #77c57ae0;
 }
 
@@ -101,7 +104,7 @@ nav {
 }
 
 .btn.blue:hover {
-  border: 2px solid #048CBA;
+  border-color: #048CBA;
   background-color: #48abcc;
 }
 

@@ -44,8 +44,8 @@
     cursor: pointer;
     font-size: calc(10px + 4vmin);
     display: inline-block;
-    border-radius: 10%;
-    transition-duration: 0.4s;
+    border-radius: 12px;
+    transition: background-color 0.4s;
     background-color: #ccc;
     color: black;
     border: 2px solid #048CBA;
@@ -226,8 +226,8 @@ p {
     display: inline-block;
     background-color: #616161;
     padding: 10px calc(10px + 5vmin);
-    border-radius: 10%;
-    transition-duration: 0.4s;
+    border-radius: 8px;
+    transition: background-color 0.4s;
 }
 
 .sections input[type=checkbox]:checked+span {
